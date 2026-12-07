@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<!--HELLO-->
+<!--<?xml version="1.0" encoding="UTF-8"?>-->
+<!--<?import javafx.geometry.Insets?>-->
+<!--<?import javafx.scene.control.Label?>-->
+<!--<?import javafx.scene.layout.VBox?>-->
+<!--<?import javafx.scene.control.Button?>-->
+<!--<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"-->
+<!--      fx:controller="com.example.testing2.Controller.HelloController">-->
+<!--    <padding>-->
+<!--        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>-->
+<!--    </padding>-->
+<!--    <Label fx:id="welcomeText"/>-->
+<!--    <Button text="Hello!" onAction="#onHelloButtonClick"/>-->
+<!--</VBox>-->
+<!--MINE-->
+<!--<?xml version="1.0" encoding="UTF-8"?>-->
+<!--<?import javafx.scene.layout.ColumnConstraints?>-->
+<!--<?import javafx.scene.layout.GridPane?>-->
+<!--<?import javafx.scene.layout.RowConstraints?>-->
+<!--<GridPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.testing2.Controller.HelloController">-->
+<!--    <GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="480.0" prefWidth="640.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23.0.1">-->
+<!--        <columnConstraints>-->
+<!--            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />-->
+<!--            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />-->
+<!--        </columnConstraints>-->
+<!--        <rowConstraints>-->
+<!--            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />-->
+<!--            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />-->
+<!--            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />-->
+<!--        </rowConstraints>-->
+<!--    </GridPane>-->
+
+<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="480.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.testing2.Controller.PAController">
+   <columnConstraints>
+      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+   </columnConstraints>
+   <rowConstraints>
+      <RowConstraints maxHeight="256.3333435058594" minHeight="0.0" prefHeight="80.66665776570638" vgrow="SOMETIMES" />
+      <RowConstraints maxHeight="613.3333333333334" minHeight="10.0" prefHeight="359.0" vgrow="SOMETIMES" />
+      <RowConstraints maxHeight="136.66664632161462" minHeight="10.0" prefHeight="43.333333333333314" vgrow="SOMETIMES" />
+   </rowConstraints>
+   <children>
+      <HBox prefHeight="100.0" prefWidth="200.0">
+         <children>
+            <ImageView fitHeight="62.0" fitWidth="61.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@train.png" />
+               </image>
+               <HBox.margin>
+                  <Insets left="10.0" top="10.0" />
+               </HBox.margin>
+            </ImageView>
+            <Label prefHeight="45.0" prefWidth="470.0" text="MRT Status Monitor">
+               <font>
+                  <Font name="System Bold Italic" size="46.0" />
+               </font>
+               <HBox.margin>
+                  <Insets left="5.0" top="10.0" />
+               </HBox.margin>
+            </Label>
+            <Label fx:id="timeLbl" prefHeight="68.0" prefWidth="136.0" text="Time: 0 mins" textAlignment="RIGHT">
+               <font>
+                  <Font size="14.0" />
+               </font>
+               <HBox.margin>
+                  <Insets top="10.0" />
+               </HBox.margin>
+            </Label>
+         </children>
+      </HBox>
+      <HBox prefHeight="100.0" prefWidth="200.0" GridPane.rowIndex="1">
+         <children>
+            <VBox prefHeight="613.0" prefWidth="471.0">
+               <children>
+                  <Label fx:id="mrtlineLbl" prefHeight="43.0" prefWidth="388.0" text="MRT Line">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="fileName" onAction="#handleload" promptText="File Name">
+                     <VBox.margin>
+                        <Insets bottom="10.0" />
+                     </VBox.margin>
+                  </TextField>
+                  <Button fx:id="loadBtn" mnemonicParsing="false" onAction="#handleload" prefHeight="31.0" prefWidth="409.0" text="Load">
+                     <VBox.margin>
+                        <Insets bottom="20.0" />
+                     </VBox.margin>
+                  </Button>
+                  <TextArea fx:id="journeyTxtarea" layoutX="10.0" layoutY="146.0" prefHeight="419.0" prefWidth="409.0">
+                     <VBox.margin>
+                        <Insets bottom="10.0" />
+                     </VBox.margin>
+                  </TextArea>
+                  <Button fx:id="resetBtn" mnemonicParsing="false" onAction="#handlereset" prefHeight="47.0" prefWidth="409.0" style="-fx-background-color: red;" text="Reset Simulation" textFill="WHITE">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </Button>
+               </children>
+               <HBox.margin>
+                  <Insets left="10.0" />
+               </HBox.margin>
+            </VBox>
+            <VBox prefHeight="341.0" prefWidth="527.0">
+               <children>
+                  <Label fx:id="trainsLbl" prefHeight="45.0" prefWidth="243.0" text="Trains">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="searchTF" onAction="#handlesearch" onKeyTyped="#handletyping" promptText="Type to search trains">
+                     <VBox.margin>
+                        <Insets bottom="10.0" />
+                     </VBox.margin>
+                  </TextField>
+                  <TextArea fx:id="showtrainsTF" layoutX="10.0" layoutY="95.0" prefHeight="310.0" prefWidth="440.0">
+                     <VBox.margin>
+                        <Insets bottom="10.0" />
+                     </VBox.margin>
+                  </TextArea>
+                  <HBox prefHeight="40.0" prefWidth="440.0">
+                     <children>
+                        <Button fx:id="monitorBtn" mnemonicParsing="false" onAction="#handlemonitor" prefHeight="50.0" prefWidth="217.0" text="Monitor">
+                           <HBox.margin>
+                              <Insets right="5.0" />
+                           </HBox.margin>
+                        </Button>
+                        <Button fx:id="removeBtn" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#handleremove" prefHeight="122.0" prefWidth="217.0" text="Remove">
+                           <HBox.margin>
+                              <Insets left="5.0" />
+                           </HBox.margin>
+                        </Button>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="10.0" />
+                     </VBox.margin>
+                  </HBox>
+                  <HBox prefHeight="46.0" prefWidth="440.0">
+                     <children>
+                        <TextField fx:id="IDBtn" onAction="#handleID" prefHeight="25.0" prefWidth="65.0">
+                           <HBox.margin>
+                              <Insets right="5.0" />
+                           </HBox.margin>
+                        </TextField>
+                        <TextField fx:id="statusBtn" onAction="#handleStatus" prefHeight="25.0" prefWidth="183.0">
+                           <HBox.margin>
+                              <Insets right="5.0" />
+                           </HBox.margin>
+                        </TextField>
+                        <Button mnemonicParsing="false" onAction="#handleX" prefHeight="25.0" prefWidth="19.0" text="x" fx:id="xBtn" />
+                     </children>
+                  </HBox>
+                  <Label prefHeight="33.0" prefWidth="205.0" text="Add Train">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="enterIDTF" onAction="#handleenterID" prefHeight="35.0" prefWidth="331.0" promptText="Train ID (Exactly 4 characters)">
+                     <VBox.margin>
+                        <Insets bottom="10.0" />
+                     </VBox.margin>
+                  </TextField>
+                  <Button fx:id="addtrainBtn" mnemonicParsing="false" onAction="#handleaddtrain" prefHeight="47.0" prefWidth="455.0" text="Add Train">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                  </Button>
+               </children>
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+               <HBox.margin>
+                  <Insets left="5.0" />
+               </HBox.margin>
+            </VBox>
+            <VBox prefHeight="613.0" prefWidth="453.0">
+               <children>
+                  <Label fx:id="linemonitorLbl" prefHeight="49.0" prefWidth="243.0" text="Line Monitor">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                  </Label>
+                  <TextArea fx:id="linemonitorTA" onDragDetected="#handlelinemonitor" prefHeight="303.0" prefWidth="166.0">
+                     <VBox.margin>
+                        <Insets bottom="10.0" />
+                     </VBox.margin>
+                  </TextArea>
+                  <Button fx:id="tickBtn" mnemonicParsing="false" onAction="#handletick" prefHeight="13.0" prefWidth="166.0" style="-fx-background-color: blue;" text="Tick" textFill="WHITE">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </Button>
+               </children>
+               <HBox.margin>
+                  <Insets left="5.0" />
+               </HBox.margin>
+               <padding>
+                  <Insets right="10.0" />
+               </padding>
+            </VBox>
+         </children>
+      </HBox>
+      <HBox prefHeight="76.0" prefWidth="1280.0" GridPane.rowIndex="2">
+         <children>
+            <VBox prefHeight="41.0" prefWidth="637.0">
+               <children>
+                  <Hyperlink fx:id="aboutmeLink" onAction="#handleaboutme" text="About the Programmer">
+                     <VBox.margin>
+                        <Insets left="10.0" />
+                     </VBox.margin>
+                  </Hyperlink>
+                  <Label prefHeight="47.0" prefWidth="379.0" text="© NUS High School of Math and Science">
+                     <VBox.margin>
+                        <Insets bottom="10.0" left="20.0" />
+                     </VBox.margin>
+                     <font>
+                        <Font size="10.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </children>
+</GridPane>
